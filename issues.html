@@ -71,7 +71,7 @@
         </div>
 
         <div class="toolbar">
-          <div class="filter-group" role="group" aria-label="Filter issues by category">
+          <div class="filter-group" data-filter-group role="group" aria-label="Filter issues by label">
             <button type="button" class="filter-btn active" data-filter="all">All</button>
             <button type="button" class="filter-btn" data-filter="story-engine">Story Engine</button>
             <button type="button" class="filter-btn" data-filter="worldbuilding">Worldbuilding</button>
@@ -82,6 +82,10 @@
           <input type="search" class="search-input" placeholder="Search public issues..."
             aria-label="Search public issues" data-issue-search />
         </div>
+
+        <p class="card-body" data-issues-status style="margin-bottom: 1rem;">
+          Loading open issues from GitHub...
+        </p>
 
         <div class="issue-list" data-issue-list>
           <article class="issue-item" data-issue-item data-category="story-engine">
