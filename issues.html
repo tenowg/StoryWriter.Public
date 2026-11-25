@@ -1,0 +1,219 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Public Issues — StoryWriter</title>
+  <meta name="description" content="Public issue tracker, known items, and bug/feature submission for StoryWriter." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SW</span>
+        <span class="brand-text">
+          <span class="brand-name">StoryWriter</span>
+          <span class="brand-sub">Story Engine &amp; World Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+        Menu
+      </button>
+
+      <nav class="nav-links" data-nav-links aria-label="Primary">
+        <a href="index.html" class="nav-link">Features</a>
+        <a href="testers.html" class="nav-link">Join as Tester</a>
+        <a href="issues.html" class="nav-link active">Public Issues</a>
+        <a href="https://github.com/OWNER/StoryWriter" target="_blank" rel="noopener noreferrer" class="nav-github" data-github-repo>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <span class="eyebrow">Public Access • Issue Tracker</span>
+        <h1>Public issues &amp; feedback</h1>
+        <p class="hero-lead">
+          Browse public user-facing issues, planned polish items, and known limitations—or file a
+          new bug report or feature request directly on our GitHub issue tracker.
+        </p>
+        <div class="cta-row">
+          <a href="https://github.com/OWNER/StoryWriter/issues" target="_blank" rel="noopener noreferrer" class="btn btn-primary" data-github-issues>
+            Open Full GitHub Issues
+          </a>
+          <a href="#report-issue" class="btn btn-secondary">Draft a New Issue</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Tracked Items</div>
+          <h2 class="section-title">Current public board</h2>
+          <p class="section-desc">
+            Filter by area or search below. Live status updates and discussions happen on GitHub.
+          </p>
+        </div>
+
+        <div class="toolbar">
+          <div class="filter-group" role="group" aria-label="Filter issues by category">
+            <button type="button" class="filter-btn active" data-filter="all">All</button>
+            <button type="button" class="filter-btn" data-filter="story-engine">Story Engine</button>
+            <button type="button" class="filter-btn" data-filter="worldbuilding">Worldbuilding</button>
+            <button type="button" class="filter-btn" data-filter="maps">Maps</button>
+            <button type="button" class="filter-btn" data-filter="enhancement">Enhancement</button>
+          </div>
+
+          <input
+            type="search"
+            class="search-input"
+            placeholder="Search public issues..."
+            aria-label="Search public issues"
+            data-issue-search
+          />
+        </div>
+
+        <div class="issue-list" data-issue-list>
+          <article class="issue-item" data-issue-item data-category="story-engine">
+            <div class="issue-top">
+              <h3 class="issue-title">Optional prose polish pass after chapter generation</h3>
+              <span class="badge badge-amber">Planned</span>
+            </div>
+            <p class="card-body">
+              Add an opt-in post-chapter polish pass for authors who want an automated final rhythm
+              and repetition check on generated prose.
+            </p>
+            <div class="issue-meta">
+              <span>Area: Story Engine</span>
+              <span>•</span>
+              <span>Status: Open</span>
+            </div>
+          </article>
+
+          <article class="issue-item" data-issue-item data-category="worldbuilding">
+            <div class="issue-top">
+              <h3 class="issue-title">Semantic search for large World Bibles</h3>
+              <span class="badge badge-sky">Roadmap</span>
+            </div>
+            <p class="card-body">
+              Supplement keyword-triggered lore matching with semantic retrieval when a project's
+              World Bible grows to hundreds of entries.
+            </p>
+            <div class="issue-meta">
+              <span>Area: Worldbuilding</span>
+              <span>•</span>
+              <span>Status: Open</span>
+            </div>
+          </article>
+
+          <article class="issue-item" data-issue-item data-category="maps">
+            <div class="issue-top">
+              <h3 class="issue-title">Multi-floor dwelling navigation improvements</h3>
+              <span class="badge badge-emerald">Testing</span>
+            </div>
+            <p class="card-body">
+              Gathering tester feedback on Watabou Dwellings room canon import and how multi-floor
+              descriptions read inside scenes.
+            </p>
+            <div class="issue-meta">
+              <span>Area: Maps</span>
+              <span>•</span>
+              <span>Status: Needs Feedback</span>
+            </div>
+          </article>
+
+          <article class="issue-item" data-issue-item data-category="enhancement">
+            <div class="issue-top">
+              <h3 class="issue-title">Publish &amp; freeze shareable world/story definitions</h3>
+              <span class="badge badge-sky">Roadmap</span>
+            </div>
+            <p class="card-body">
+              Allow worldbuilders to freeze and share a polished world + milestone set so players
+              can start fresh runs without accidental edits to canon.
+            </p>
+            <div class="issue-meta">
+              <span>Area: Enhancement</span>
+              <span>•</span>
+              <span>Status: Open</span>
+            </div>
+          </article>
+        </div>
+
+        <p class="card-body hidden" data-issues-empty style="margin-top: 1rem;">
+          No matching issues in this preview list. Check the full tracker on GitHub for all open items.
+        </p>
+      </div>
+    </section>
+
+    <section class="section" id="report-issue">
+      <div class="container">
+        <div class="section-header">
+          <div class="section-kicker">Submit Feedback</div>
+          <h2 class="section-title">Report a bug or request a feature</h2>
+          <p class="section-desc">
+            Compose your issue below and launch a pre-filled report directly on GitHub Issues.
+          </p>
+        </div>
+
+        <div class="form-card">
+          <form class="form-grid" data-issue-launcher>
+            <div class="grid grid-2">
+              <div class="field">
+                <label for="issue-title">Issue Title</label>
+                <input id="issue-title" type="text" placeholder="Short summary of the bug or idea" required />
+              </div>
+
+              <div class="field">
+                <label for="issue-area">Feature Area</label>
+                <select id="issue-area">
+                  <option value="Story Engine">Story Engine</option>
+                  <option value="World Bible">World Bible</option>
+                  <option value="Characters & Chat">Characters &amp; Chat</option>
+                  <option value="World Maps">World Maps</option>
+                  <option value="Milestones & Player Mode">Milestones &amp; Player Mode</option>
+                  <option value="Export & Backup">Export &amp; Backup</option>
+                </select>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="issue-details">Details &amp; Steps to Reproduce</label>
+              <textarea id="issue-details" placeholder="What were you doing, what happened, and what did you expect?"></textarea>
+            </div>
+
+            <div class="cta-row">
+              <button type="submit" class="btn btn-primary">Create Issue on GitHub</button>
+              <a href="https://github.com/OWNER/StoryWriter/issues" target="_blank" rel="noopener noreferrer" class="btn btn-secondary" data-github-issues>
+                Browse All GitHub Issues
+              </a>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>StoryWriter • Public Issues</span>
+      <div class="footer-links">
+        <a href="index.html">Features</a>
+        <a href="testers.html">Tester Recruitment</a>
+        <a href="issues.html">Public Issues</a>
+        <a href="https://github.com/OWNER/StoryWriter" target="_blank" rel="noopener noreferrer" data-github-repo>GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/site.js"></script>
+</body>
+</html>
