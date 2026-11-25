@@ -1,6 +1,6 @@
 // Configure your public GitHub repository URL in one place.
 const SITE_CONFIG = {
-  githubRepoUrl: "https://github.com/OWNER/StoryWriter",
+  githubRepoUrl: "https://github.com/tenowg/StoryWriter.Public",
 };
 
 function initGitHubLinks() {
