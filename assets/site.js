@@ -1,12 +1,14 @@
-// Configure your public GitHub repository URL in one place.
+// Configure your public repository and community links in one place.
 const SITE_CONFIG = {
   githubRepoUrl: "https://github.com/tenowg/StoryWriter.Public",
+  discordInviteUrl: "https://discord.gg/hvY3c2T55x",
 };
 
 function initGitHubLinks() {
   const repoUrl = SITE_CONFIG.githubRepoUrl.replace(/\/+$/, "");
   const issuesUrl = `${repoUrl}/issues`;
   const newIssueUrl = `${repoUrl}/issues/new`;
+  const discordUrl = SITE_CONFIG.discordInviteUrl.replace(/\/+$/, "");
 
   document.querySelectorAll("[data-github-repo]").forEach((el) => {
     el.setAttribute("href", repoUrl);
@@ -16,6 +18,9 @@ function initGitHubLinks() {
   });
   document.querySelectorAll("[data-github-new-issue]").forEach((el) => {
     el.setAttribute("href", newIssueUrl);
+  });
+  document.querySelectorAll("[data-discord-invite]").forEach((el) => {
+    el.setAttribute("href", discordUrl);
   });
 }
 
