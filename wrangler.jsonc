@@ -1,5 +1,5 @@
 {
-  "name": "storywriter-static",
+  "name": "storywriter-public",
   "compatibility_date": "2026-12-02",
   "assets": {
     "directory": "./public"
