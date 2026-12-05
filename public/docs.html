@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Documentation &amp; Guide — StoryWriter</title>
+  <meta name="description"
+    content="Explore StoryWriter's features, chapter workflow, World Bible, character builder, interactive maps, and pacing tools." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&family=Newsreader:opsz,wght@6..72,500;6..72,600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="assets/styles.css" />
+</head>
+
+<body>
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="index.html" class="brand">
+        <span class="brand-mark">SW</span>
+        <span class="brand-text">
+          <span class="brand-name">StoryWriter</span>
+          <span class="brand-sub">Story Engine &amp; World Studio</span>
+        </span>
+      </a>
+
+      <button class="nav-toggle" type="button" data-nav-toggle aria-expanded="false" aria-label="Toggle navigation">
+        Menu
+      </button>
+
+      <nav class="nav-links" data-nav-links aria-label="Primary">
+        <a href="index.html" class="nav-link">Features</a>
+        <a href="docs.html" class="nav-link active">Docs</a>
+        <a href="testers.html" class="nav-link">Join as Tester</a>
+        <a href="issues.html" class="nav-link">Public Issues</a>
+        <a href="https://discord.gg/hvY3c2T55x" target="_blank" rel="noopener noreferrer"
+          class="nav-github" data-discord-invite>
+          Discord
+        </a>
+        <a href="https://github.com/tenowg/StoryWriter.Public" target="_blank" rel="noopener noreferrer"
+          class="nav-github" data-github-repo>
+          GitHub
+        </a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="docs-main" data-docs-root>
+    <div class="container docs-shell">
+      <!-- Mobile topic drawer bar -->
+      <div class="docs-mobile-bar">
+        <button type="button" class="btn btn-secondary docs-drawer-toggle" data-docs-drawer-toggle
+          aria-expanded="false" aria-controls="docs-sidebar">
+          <span>Topics</span>
+          <span class="docs-mobile-current" data-docs-mobile-current>Getting Started</span>
+        </button>
+      </div>
+
+      <div class="docs-layout">
+        <!-- Left Side Panel: Tree View -->
+        <aside id="docs-sidebar" class="docs-sidebar" data-docs-sidebar aria-label="Documentation topics">
+          <div class="docs-sidebar-header">
+            <div class="docs-sidebar-title-row">
+              <span class="section-kicker" style="margin-bottom: 0;">Topics</span>
+              <div class="docs-tree-actions">
+                <button type="button" class="docs-mini-btn" data-tree-expand-all title="Expand all topics">
+                  Expand
+                </button>
+                <button type="button" class="docs-mini-btn" data-tree-collapse-all title="Collapse all topics">
+                  Collapse
+                </button>
+              </div>
+            </div>
+            <label for="docs-search" class="sr-only">Filter topics</label>
+            <input id="docs-search" type="search" class="docs-search-input" placeholder="Filter topics..."
+              autocomplete="off" data-docs-search />
+          </div>
+
+          <nav class="docs-tree" data-docs-tree role="tree" aria-label="Topic tree">
+            <!-- Populated by assets/site.js from assets/docs-data.js -->
+          </nav>
+
+          <p class="docs-tree-empty hidden" data-docs-empty>
+            No matching topics found.
+          </p>
+        </aside>
+
+        <!-- Right Panel: Topic Write-Up -->
+        <section class="docs-content" aria-live="polite">
+          <article class="docs-article" data-docs-article>
+            <!-- Populated by assets/site.js -->
+          </article>
+
+          <nav class="docs-pager" data-docs-pager aria-label="Topic pagination">
+            <!-- Populated by assets/site.js -->
+          </nav>
+        </section>
+      </div>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>StoryWriter • Public Project Overview</span>
+      <div class="footer-links">
+        <a href="index.html">Features</a>
+        <a href="docs.html">Docs</a>
+        <a href="testers.html">Tester Recruitment</a>
+        <a href="issues.html">Public Issues</a>
+        <a href="https://discord.gg/hvY3c2T55x" target="_blank" rel="noopener noreferrer"
+          data-discord-invite>Discord</a>
+        <a href="https://github.com/tenowg/StoryWriter.Public" target="_blank" rel="noopener noreferrer"
+          data-github-repo>GitHub</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="assets/docs-data.js"></script>
+  <script src="assets/site.js"></script>
+</body>
+
+</html>
