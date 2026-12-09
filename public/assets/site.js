@@ -581,6 +581,44 @@ function initDocsPage() {
         cBody.textContent = block.text;
         box.appendChild(cBody);
         body.appendChild(box);
+      } else if (block.type === "code") {
+        const wrap = document.createElement("div");
+        wrap.className = "docs-code-block";
+
+        const headerBar = document.createElement("div");
+        headerBar.className = "docs-code-header";
+
+        const label = document.createElement("span");
+        label.className = "docs-code-label";
+        label.textContent = block.label || "Snippet";
+        headerBar.appendChild(label);
+
+        const copyBtn = document.createElement("button");
+        copyBtn.type = "button";
+        copyBtn.className = "docs-code-copy";
+        copyBtn.textContent = "Copy";
+        copyBtn.addEventListener("click", async () => {
+          try {
+            await navigator.clipboard.writeText(block.code || "");
+            copyBtn.textContent = "Copied";
+            setTimeout(() => {
+              copyBtn.textContent = "Copy";
+            }, 1500);
+          } catch {
+            copyBtn.textContent = "Copy";
+          }
+        });
+        headerBar.appendChild(copyBtn);
+        wrap.appendChild(headerBar);
+
+        const pre = document.createElement("pre");
+        pre.className = "docs-code-pre";
+        const code = document.createElement("code");
+        code.textContent = block.code || "";
+        pre.appendChild(code);
+        wrap.appendChild(pre);
+
+        body.appendChild(wrap);
       }
     });
 

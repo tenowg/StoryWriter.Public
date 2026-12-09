@@ -565,4 +565,191 @@ window.STORYWRITER_DOCS = [
       },
     ],
   },
+  {
+    id: "world-api-and-mcp",
+    title: "World API & MCP Access",
+    kicker: "Integrations & AI Agents",
+    tag: "API & MCP",
+    summary:
+      "Connect external AI agents, game engines, and scripts to your project's World Bible, Characters, and Maps via the scoped REST API (/api/v1/world/*) or Remote MCP endpoint (/mcp).",
+    body: [
+      {
+        type: "p",
+        text: "StoryWriter lets you expose an author-owned or forked draft project's World Bible, character roster, and calibrated maps to external tools without ever exposing your story chapter prose.",
+      },
+      {
+        type: "h2",
+        text: "Security & Scope Boundaries",
+      },
+      {
+        type: "ul",
+        items: [
+          "Scoped Keys (Read, Write, AiTokens): Issue up to 10 named API keys per editable project so read-only game consumers, world-editing agents, and StoryToken-spending AI helpers stay cleanly isolated.",
+          "StoryToken Master Kill-Switch & Caps: External AI endpoints are disabled by default via a project-level API StoryToken (ST) Master Kill-Switch, backed by configurable daily and monthly per-project limits.",
+          "Excludes Story Prose: Story and chapter prose nodes are never exposed through the World API or MCP.",
+          "Author-Owned & Forked Drafts Only: Published Public Releases cannot issue API keys. Fork a public world into your own draft first to customize it and connect external tools.",
+        ],
+      },
+    ],
+    children: [
+      {
+        id: "world-api-and-mcp/api-keys",
+        title: "API Keys & ST Guardrails",
+        kicker: "World API & MCP • Authentication",
+        tag: "Security",
+        summary:
+          "Issue project-scoped swp_... keys, configure StoryToken spend limits, and revoke access anytime.",
+        body: [
+          {
+            type: "p",
+            text: "Each editable or forked project has its own World API & MCP Access panel where you control who can read, edit, or spend StoryTokens through external tools.",
+          },
+          {
+            type: "h2",
+            text: "Creating a Project API Key",
+          },
+          {
+            type: "ul",
+            items: [
+              "Open your editable or forked project in StoryWriter (/projects/{ProjectId}) and scroll to World API & MCP Access.",
+              "Configure the API StoryToken (ST) Master Kill-Switch and Daily / Monthly ST Limits (defaults: 50 daily / 500 monthly; includes a two-step Reset Usage control).",
+              "Under Create New API Key, enter a name, choose scopes (Read is always included; optionally check Write and/or AI Tokens (ST)), and click Create API Key.",
+              "Copy the generated swp_ro_..., swp_rw_..., or swp_ai_... token immediately—only its SHA-256 hash is stored, so it is shown once.",
+              "Use Revoke on individual keys or Revoke All Keys to disable access immediately.",
+            ],
+          },
+          {
+            type: "callout",
+            variant: "amber",
+            title: "Keep Keys Out of Repositories",
+            text: "Never commit swp_... keys into git repositories or public configs. Pass them via your AI client's secret/env settings or local user config.",
+          },
+        ],
+      },
+      {
+        id: "world-api-and-mcp/remote-mcp",
+        title: "Remote MCP Setup (/mcp)",
+        kicker: "World API & MCP • AI Agents",
+        tag: "MCP",
+        summary:
+          "Connect Antigravity, Cursor, Claude Code, VS Code, or any Streamable HTTP MCP client directly to StoryWriter with zero local downloads.",
+        body: [
+          {
+            type: "p",
+            text: "StoryWriter hosts a stateless Streamable HTTP MCP server at /mcp. Modern AI coding and writing agents can connect directly over HTTPS using your project's swp_... Bearer token—no local binary or runtime required.",
+          },
+          {
+            type: "code",
+            label: "MCP Client Config (Streamable HTTP)",
+            code: JSON.stringify(
+              {
+                mcpServers: {
+                  "storywriter-world": {
+                    serverUrl: "https://your-storywriter-host/mcp",
+                    headers: {
+                      Authorization: "Bearer swp_YOUR_PROJECT_API_KEY",
+                    },
+                  },
+                },
+              },
+              null,
+              2
+            ),
+          },
+          {
+            type: "callout",
+            variant: "sky",
+            title: "Client Field Names",
+            text: "Some MCP clients use url instead of serverUrl (for example VS Code or Claude Code). Keep the same /mcp URL and Authorization: Bearer swp_... header.",
+          },
+          {
+            type: "h2",
+            text: "Available MCP Tools (29 World Tools)",
+          },
+          {
+            type: "ul",
+            items: [
+              "Read Tools (Read scope): get_world_summary, search_lore, get_lore_entry, search_characters, get_character, list_maps, get_map, get_map_distance, and get_map_image (returns scaled JPEG/PNG + coordinate scaleFactor).",
+              "Lore & Character Write Tools (Write scope): create_lore_entry, update_lore_entry, delete_lore_entry, create_character, update_character, and delete_character (supports labeled bidirectional links and ifMatch optimistic concurrency).",
+              "Map Write Tools (Write scope): update_map, add_map_location, update_map_location, delete_map_location, add_map_route, update_map_route, delete_map_route, add_route_waypoint, remove_route_waypoint, add_map_region, update_map_region, and delete_map_region.",
+              "StoryToken AI Tools (AiTokens scope + Kill-Switch): check_world_continuity and generate_lore_entry (include siteTokenUsage in responses so agents can report ST spend and remaining caps).",
+            ],
+          },
+          {
+            type: "callout",
+            variant: "amber",
+            title: "Map Polygon Edits",
+            text: "Region polygons (add_map_region / update_map_region) require accurate 2D pixel coordinates relative to map width x height. Vision-capable agents should inspect get_map_image first or confirm coordinates with you before drawing regions.",
+          },
+        ],
+      },
+      {
+        id: "world-api-and-mcp/rest-api",
+        title: "REST API Reference (/api/v1/world)",
+        kicker: "World API & MCP • HTTP Endpoints",
+        tag: "REST API",
+        summary:
+          "Use the scoped REST API from game engines (Unity, Godot, Unreal), scripts, or custom pipelines.",
+        body: [
+          {
+            type: "p",
+            text: "Every /api/v1/world/* request authenticates using either Authorization: Bearer swp_<your_key> or X-Api-Key: swp_<your_key>. Single-resource GET endpoints return an ETag header for optimistic concurrency.",
+          },
+          {
+            type: "code",
+            label: "Example: Fetch World Summary",
+            code: "curl -sS https://your-storywriter-host/api/v1/world \\\n  -H \"Authorization: Bearer swp_YOUR_PROJECT_API_KEY\"",
+          },
+          {
+            type: "h2",
+            text: "Read Endpoints (Read Scope)",
+          },
+          {
+            type: "ul",
+            items: [
+              "GET /api/v1/world: Project summary (title, genre, premise, style guide, and entity counts).",
+              "GET /api/v1/world/lore?q=&category=&alwaysInclude=: Search or filter World Bible entries.",
+              "GET /api/v1/world/lore/{id}: Full lore entry including publicFacts, secretNotes, triggerKeywords, relatedLore, and relatedCharacters.",
+              "GET /api/v1/world/characters?q=&tier=: Search or filter World Characters (Main, Supporting, Npc).",
+              "GET /api/v1/world/characters/{id}: Full character profile, relationships, likelyLocations, and relatedLore.",
+              "GET /api/v1/world/maps: List all maps with dimensions, distanceUnit, unitsPerPixel, and linked lore.",
+              "GET /api/v1/world/maps/{mapId}?includeGeometry=false: Map detail with locations, regions, and routes (waypoints and polygons omitted unless includeGeometry=true).",
+              "GET /api/v1/world/maps/{mapId}/distance?from=&to=: Straight-line distance, compass bearing, and direct connecting routes.",
+              "GET /api/v1/world/maps/{mapId}/image?maxDimension=1280&format=jpeg&includeOverlays=false: Scaled raster map export with X-Original-*, X-Exported-*, and X-Scale-Factor headers.",
+            ],
+          },
+          {
+            type: "h2",
+            text: "Write & Linking Endpoints (Write Scope)",
+          },
+          {
+            type: "p",
+            text: "Pass the ETag (or updatedAtUtc) via the If-Match header (or expectedUpdatedAtUtc / expectedMapUpdatedAtUtc in JSON) on updates and deletes. Stale writes return 409 Conflict with currentETag and currentUpdatedAtUtc.",
+          },
+          {
+            type: "ul",
+            items: [
+              "Lore: POST /api/v1/world/lore, PUT /api/v1/world/lore/{id}, DELETE /api/v1/world/lore/{id} (supports labeled bidirectional links; self-links return 400).",
+              "Characters: POST /api/v1/world/characters, PUT /api/v1/world/characters/{id}, DELETE /api/v1/world/characters/{id} (scrubs dangling references on delete).",
+              "Maps & Pins: PATCH /api/v1/world/maps/{mapId}, plus POST/PATCH/DELETE under /maps/{mapId}/locations.",
+              "Routes & Waypoints: POST/PATCH/DELETE under /maps/{mapId}/routes, plus POST /routes/{routeId}/waypoints and DELETE /routes/{routeId}/waypoints/{index}.",
+              "Regions: POST/PATCH/DELETE under /maps/{mapId}/regions (polygons require at least 3 finite pixel vertices).",
+            ],
+          },
+          {
+            type: "h2",
+            text: "StoryToken-Metered AI Endpoints (AiTokens Scope)",
+          },
+          {
+            type: "ul",
+            items: [
+              "POST /api/v1/world/continuity-check: Audit an existing (loreEntryId) or candidate lore entry against project canon.",
+              "POST /api/v1/world/lore/generate: Generate a structured LoreEntry draft from a definition prompt (set save: true to persist; requires Write scope as well).",
+              "Metering & Limits: Rate-limited separately (20 req/min per key). Returns 403 if scope or kill-switch is disabled, 402 if wallet lacks ST, or 429 if project/rate limit is reached.",
+            ],
+          },
+        ],
+      },
+    ],
+  },
 ];
