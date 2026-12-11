@@ -1,0 +1,51 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" fill="none">
+  <!-- Outer double amber compass octagon -->
+  <g stroke="#f59e0b" stroke-width="2.2" stroke-linejoin="miter">
+    <polygon points="40,12 80,12 108,40 108,80 80,108 40,108 12,80 12,40" />
+    <polygon points="42.5,17 77.5,17 103,42.5 103,77.5 77.5,103 42.5,103 17,77.5 17,42.5" />
+    <!-- Cardinal compass points (N, E, S, W) -->
+    <polyline points="55,14 60,5 65,14" stroke-linecap="round" />
+    <polyline points="106,55 115,60 106,65" stroke-linecap="round" />
+    <polyline points="55,106 60,115 65,106" stroke-linecap="round" />
+    <polyline points="14,55 5,60 14,65" stroke-linecap="round" />
+    <!-- Diagonal ticks -->
+    <line x1="23" y1="23" x2="29" y2="29" stroke-linecap="round" />
+    <line x1="97" y1="23" x2="91" y2="29" stroke-linecap="round" />
+    <line x1="97" y1="97" x2="91" y2="91" stroke-linecap="round" />
+    <line x1="23" y1="97" x2="29" y2="91" stroke-linecap="round" />
+  </g>
+
+  <!-- Inner ivory octagon -->
+  <polygon points="44.5,22 75.5,22 98,44.5 98,75.5 75.5,98 44.5,98 22,75.5 22,44.5"
+           stroke="#f4f4f5" stroke-width="2" stroke-linejoin="miter" />
+
+  <!-- Stage curtains -->
+  <g stroke="#f59e0b" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+    <!-- Frame top & sides -->
+    <polyline points="45,73 31,73 31,33 89,33 89,73 75,73" />
+    <!-- Top valance -->
+    <path d="M44,33 Q60,44 76,33" />
+    <path d="M49,33 Q60,40 71,33" />
+    <!-- Left curtain drapes -->
+    <path d="M44,33 Q41,46 35,51 Q41,58 43,73" />
+    <path d="M37,33 Q36,44 33,50 Q36,59 37,73" />
+    <!-- Right curtain drapes -->
+    <path d="M76,33 Q79,46 85,51 Q79,58 77,73" />
+    <path d="M83,33 Q84,44 87,50 Q84,59 83,73" />
+  </g>
+
+  <!-- Branching node tree -->
+  <g stroke="#f59e0b" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+    <line x1="60" y1="62" x2="60" y2="46.5" />
+    <line x1="60" y1="56.5" x2="50.5" y2="49.8" />
+    <line x1="60" y1="54.5" x2="69.5" y2="47.8" />
+    <circle cx="60" cy="43.8" r="2.7" />
+    <circle cx="48.2" cy="48.2" r="2.7" />
+    <circle cx="71.8" cy="46.2" r="2.7" />
+    <rect x="53.5" y="62" width="13" height="4.8" rx="0.4" />
+  </g>
+
+  <!-- Fountain pen nib -->
+  <path fill="#f59e0b"
+        d="M59.2 89 L52.2 77.2 Q54.6 72.8 55.3 68.3 L64.7 68.3 Q65.4 72.8 67.8 77.2 L60.8 89 L60.8 79.8 A1.8 1.8 0 1 0 59.2 79.8 Z" />
+</svg>
