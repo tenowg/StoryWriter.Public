@@ -210,6 +210,46 @@ textarea:focus-visible {
   max-width: 18ch;
 }
 
+.hero-lexicon {
+  display: inline-flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  margin: 0 0 1.25rem;
+  padding: 0.4rem 0.85rem;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border-subtle);
+  background: rgba(24, 24, 27, 0.72);
+  font-size: 0.875rem;
+  color: var(--text-secondary);
+}
+
+.lexicon-word {
+  font-family: var(--font-serif);
+  font-weight: 600;
+  color: var(--text-primary);
+  letter-spacing: 0.01em;
+}
+
+.lexicon-phonetic {
+  font-family: var(--font-mono);
+  font-size: 0.8rem;
+  color: var(--accent);
+}
+
+.lexicon-sep {
+  color: var(--text-muted);
+}
+
+.lexicon-guide {
+  color: var(--text-secondary);
+}
+
+.lexicon-guide em {
+  font-style: italic;
+  color: var(--text-primary);
+}
+
 .hero-lead {
   margin: 0 0 2rem;
   max-width: 62ch;

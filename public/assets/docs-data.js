@@ -1,4 +1,4 @@
-// Structured topic tree for the StoryWriter documentation & guide.
+// Structured topic tree for the Mythurgia documentation & guide.
 // Each node supports:
 // - id: unique slug used in URL hashes (#id)
 // - title: display label in the tree and article header
@@ -8,18 +8,18 @@
 // - body: array of content blocks ({ type: "p" | "h2" | "ul" | "callout", ... })
 // - children: optional array of nested subtopic nodes
 
-window.STORYWRITER_DOCS = [
+window.MYTHURGIA_DOCS = [
   {
     id: "getting-started",
     title: "Getting Started",
     kicker: "Introduction",
     tag: "Overview",
     summary:
-      "StoryWriter is an AI-assisted, user-directed story engine where your World Bible, characters, maps, and plot milestones stay synchronized across every branching timeline.",
+      "Mythurgia (pronounced myth-urgia, /mɪθˈɜːr.dʒə/ — not my-thurgia) is an AI-assisted, user-directed story engine where your World Bible, characters, maps, and plot milestones stay synchronized across every branching timeline.",
     body: [
       {
         type: "p",
-        text: "Instead of treating storytelling like a single disposable chat turn, StoryWriter separates scene planning, literary prose, and continuity tracking. You stay in the director's chair—approving beats before prose is written and branching timelines whenever you want to explore another path.",
+        text: "Instead of treating storytelling like a single disposable chat turn, Mythurgia separates scene planning, literary prose, and continuity tracking. You stay in the director's chair—approving beats before prose is written and branching timelines whenever you want to explore another path.",
       },
       {
         type: "h2",
@@ -38,7 +38,7 @@ window.STORYWRITER_DOCS = [
         type: "callout",
         variant: "amber",
         title: "Public Preview",
-        text: "StoryWriter is currently in Public Preview. If you spot rough edges or have workflow ideas, check the Public Issues page or join the tester Discord.",
+        text: "Mythurgia is currently in Public Preview. If you spot rough edges or have workflow ideas, check the Public Issues page or join the tester Discord.",
       },
     ],
     children: [
@@ -52,7 +52,7 @@ window.STORYWRITER_DOCS = [
         body: [
           {
             type: "p",
-            text: "Every StoryWriter project pairs a persistent World Bible and cast roster with a branching chapter tree. World-level assets (lore entries, character profiles, maps, and milestones) are shared across branches, while chapter state snapshots track what has happened on each specific timeline.",
+            text: "Every Mythurgia project pairs a persistent World Bible and cast roster with a branching chapter tree. World-level assets (lore entries, character profiles, maps, and milestones) are shared across branches, while chapter state snapshots track what has happened on each specific timeline.",
           },
           {
             type: "h2",
@@ -97,7 +97,7 @@ window.STORYWRITER_DOCS = [
         body: [
           {
             type: "p",
-            text: "It is easy to treat Project Overview fields as optional metadata, but in StoryWriter they act as the persistent creative brief for the entire project. Every beat sheet, chapter draft, and character interaction inherits these settings—meaning a well-crafted Project Overview shapes every story generated from your world.",
+            text: "It is easy to treat Project Overview fields as optional metadata, but in Mythurgia they act as the persistent creative brief for the entire project. Every beat sheet, chapter draft, and character interaction inherits these settings—meaning a well-crafted Project Overview shapes every story generated from your world.",
           },
           {
             type: "callout",
@@ -190,7 +190,7 @@ window.STORYWRITER_DOCS = [
     body: [
       {
         type: "p",
-        text: "StoryWriter's three-stage chapter loop—Steer & Plan, Write & Read, Track & Remember—prevents drift over long multi-chapter narratives.",
+        text: "Mythurgia's three-stage chapter loop—Steer & Plan, Write & Read, Track & Remember—prevents drift over long multi-chapter narratives.",
       },
       {
         type: "callout",
@@ -210,7 +210,7 @@ window.STORYWRITER_DOCS = [
         body: [
           {
             type: "p",
-            text: "To start a chapter, enter a short steering directive—or pick one of the suggested openings. StoryWriter inspects your active cast, keyword-matched Lorebook entries, pinned world rules, and current map coordinates to propose an editable beat sheet.",
+            text: "To start a chapter, enter a short steering directive—or pick one of the suggested openings. Mythurgia inspects your active cast, keyword-matched Lorebook entries, pinned world rules, and current map coordinates to propose an editable beat sheet.",
           },
           {
             type: "h2",
@@ -236,7 +236,7 @@ window.STORYWRITER_DOCS = [
         body: [
           {
             type: "p",
-            text: "Once you approve the beat sheet, StoryWriter streams literary prose directly into the chapter reader. You can edit any paragraph inline, refine dialogue, or regenerate from the beat sheet if you want a different take.",
+            text: "Once you approve the beat sheet, Mythurgia streams literary prose directly into the chapter reader. You can edit any paragraph inline, refine dialogue, or regenerate from the beat sheet if you want a different take.",
           },
           {
             type: "p",
@@ -254,7 +254,7 @@ window.STORYWRITER_DOCS = [
         body: [
           {
             type: "p",
-            text: "After a chapter finishes, StoryWriter captures an immutable state snapshot attached to that chapter node. Because snapshots are tied to the node rather than a single global mutable state, rewinding or branching never corrupts earlier chapters.",
+            text: "After a chapter finishes, Mythurgia captures an immutable state snapshot attached to that chapter node. Because snapshots are tied to the node rather than a single global mutable state, rewinding or branching never corrupts earlier chapters.",
           },
           {
             type: "ul",
@@ -346,7 +346,7 @@ window.STORYWRITER_DOCS = [
     body: [
       {
         type: "p",
-        text: "Characters in StoryWriter are living participants with distinct voices, relationship graphs, and per-story roles.",
+        text: "Characters in Mythurgia are living participants with distinct voices, relationship graphs, and per-story roles.",
       },
     ],
     children: [
@@ -436,7 +436,7 @@ window.STORYWRITER_DOCS = [
     body: [
       {
         type: "p",
-        text: "Geography shapes pacing. StoryWriter's map studio connects your visual maps directly to your World Bible and chapter continuity.",
+        text: "Geography shapes pacing. Mythurgia's map studio connects your visual maps directly to your World Bible and chapter continuity.",
       },
     ],
     children: [
@@ -468,7 +468,7 @@ window.STORYWRITER_DOCS = [
         body: [
           {
             type: "p",
-            text: "Set a reference scale bar on any map so StoryWriter can calculate distances between pins and along drawn routes. When characters travel between chapters, beat-sheet planning respects how far apart locations actually are.",
+            text: "Set a reference scale bar on any map so Mythurgia can calculate distances between pins and along drawn routes. When characters travel between chapters, beat-sheet planning respects how far apart locations actually are.",
           },
         ],
       },
@@ -484,7 +484,7 @@ window.STORYWRITER_DOCS = [
     body: [
       {
         type: "p",
-        text: "Whether you are outlining a structured novel or playing through a living world, StoryWriter gives you tools to balance freedom with forward momentum.",
+        text: "Whether you are outlining a structured novel or playing through a living world, Mythurgia gives you tools to balance freedom with forward momentum.",
       },
     ],
     children: [
@@ -542,7 +542,7 @@ window.STORYWRITER_DOCS = [
         body: [
           {
             type: "p",
-            text: "StoryWriter's freshness tools scan your chapters for repeated phrasing and tics, while custom banlists let you steer the prose away from words or tropes that don't fit your voice.",
+            text: "Mythurgia's freshness tools scan your chapters for repeated phrasing and tics, while custom banlists let you steer the prose away from words or tropes that don't fit your voice.",
           },
         ],
       },
@@ -575,7 +575,7 @@ window.STORYWRITER_DOCS = [
     body: [
       {
         type: "p",
-        text: "StoryWriter lets you expose an author-owned or forked draft project's World Bible, character roster, and calibrated maps to external tools without ever exposing your story chapter prose.",
+        text: "Mythurgia lets you expose an author-owned or forked draft project's World Bible, character roster, and calibrated maps to external tools without ever exposing your story chapter prose.",
       },
       {
         type: "h2",
@@ -611,7 +611,7 @@ window.STORYWRITER_DOCS = [
           {
             type: "ul",
             items: [
-              "Open your editable or forked project in StoryWriter (/projects/{ProjectId}) and scroll to World API & MCP Access.",
+              "Open your editable or forked project in Mythurgia (/projects/{ProjectId}) and scroll to World API & MCP Access.",
               "Configure the API StoryToken (ST) Master Kill-Switch and Daily / Monthly ST Limits (defaults: 50 daily / 500 monthly; includes a two-step Reset Usage control).",
               "Under Create New API Key, enter a name, choose scopes (Read is always included; optionally check Write and/or AI Tokens (ST)), and click Create API Key.",
               "Copy the generated swp_ro_..., swp_rw_..., or swp_ai_... token immediately—only its SHA-256 hash is stored, so it is shown once.",
@@ -632,11 +632,11 @@ window.STORYWRITER_DOCS = [
         kicker: "World API & MCP • AI Agents",
         tag: "MCP",
         summary:
-          "Connect Antigravity, Cursor, Claude Code, VS Code, or any Streamable HTTP MCP client directly to StoryWriter with zero local downloads.",
+          "Connect Antigravity, Cursor, Claude Code, VS Code, or any Streamable HTTP MCP client directly to Mythurgia with zero local downloads.",
         body: [
           {
             type: "p",
-            text: "StoryWriter hosts a stateless Streamable HTTP MCP server at /mcp. Modern AI coding and writing agents can connect directly over HTTPS using your project's swp_... Bearer token—no local binary or runtime required.",
+            text: "Mythurgia hosts a stateless Streamable HTTP MCP server at /mcp. Modern AI coding and writing agents can connect directly over HTTPS using your project's swp_... Bearer token—no local binary or runtime required.",
           },
           {
             type: "code",
@@ -645,7 +645,7 @@ window.STORYWRITER_DOCS = [
               {
                 mcpServers: {
                   "storywriter-world": {
-                    serverUrl: "https://your-storywriter-host/mcp",
+                    serverUrl: "https://mythurgia.com/mcp",
                     headers: {
                       Authorization: "Bearer swp_YOUR_PROJECT_API_KEY",
                     },
@@ -698,7 +698,7 @@ window.STORYWRITER_DOCS = [
           {
             type: "code",
             label: "Example: Fetch World Summary",
-            code: "curl -sS https://your-storywriter-host/api/v1/world \\\n  -H \"Authorization: Bearer swp_YOUR_PROJECT_API_KEY\"",
+            code: "curl -sS https://mythurgia.com/api/v1/world \\\n  -H \"Authorization: Bearer swp_YOUR_PROJECT_API_KEY\"",
           },
           {
             type: "h2",
@@ -760,7 +760,7 @@ window.STORYWRITER_DOCS = [
         body: [
           {
             type: "p",
-            text: "Save the snippet below as SKILL.md in your agent's skills folder (for example ~/.gemini/config/skills/storywriter-world/SKILL.md or .agents/skills/storywriter-world/SKILL.md in a project). It teaches the agent how to help you connect to /mcp and follow StoryWriter's concurrency, map-coordinate, and StoryToken guardrails.",
+            text: "Save the snippet below as SKILL.md in your agent's skills folder (for example ~/.gemini/config/skills/storywriter-world/SKILL.md or .agents/skills/storywriter-world/SKILL.md in a project). It teaches the agent how to help you connect to /mcp and follow Mythurgia's concurrency, map-coordinate, and StoryToken guardrails.",
           },
           {
             type: "code",
@@ -768,24 +768,24 @@ window.STORYWRITER_DOCS = [
             code: [
               "---",
               "name: storywriter-world",
-              "description: Connect to and work with a StoryWriter project's World Bible, Characters, and Maps via the remote /mcp Streamable HTTP endpoint.",
+              "description: Connect to and work with a Mythurgia project's World Bible, Characters, and Maps via the remote /mcp Streamable HTTP endpoint.",
               "---",
               "",
-              "# StoryWriter World MCP",
+              "# Mythurgia World MCP",
               "",
-              "Use this skill whenever the user wants to set up, query, or update their StoryWriter World Bible, characters, or calibrated maps.",
+              "Use this skill whenever the user wants to set up, query, or update their Mythurgia World Bible, characters, or calibrated maps.",
               "",
               "## 1. Setup (`/mcp` Streamable HTTP)",
               "",
               "If the `storywriter-world` MCP tools are not connected yet:",
-              "1. Ask the user for their **StoryWriter host URL** (e.g. `https://your-storywriter-host`) and their **project API key** (`swp_ro_...`, `swp_rw_...`, or `swp_ai_...` from `/projects/{ProjectId}` -> **World API & MCP Access**).",
+              "1. Ask the user for their **Mythurgia host URL** (e.g. `https://mythurgia.com`) and their **project API key** (`swp_ro_...`, `swp_rw_...`, or `swp_ai_...` from `/projects/{ProjectId}` -> **World API & MCP Access**).",
               "2. Add a Streamable HTTP server entry to the user's MCP config (never commit `swp_...` keys into git repositories):",
               "",
               "```json",
               "{",
               "  \"mcpServers\": {",
               "    \"storywriter-world\": {",
-              "      \"serverUrl\": \"https://your-storywriter-host/mcp\",",
+              "      \"serverUrl\": \"https://mythurgia.com/mcp\",",
               "      \"headers\": {",
               "        \"Authorization\": \"Bearer swp_YOUR_PROJECT_API_KEY\"",
               "      }",

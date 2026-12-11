@@ -317,7 +317,7 @@ function initDocsPage() {
   const root = document.querySelector("[data-docs-root]");
   if (!root) return;
 
-  const docsData = Array.isArray(window.STORYWRITER_DOCS) ? window.STORYWRITER_DOCS : [];
+  const docsData = Array.isArray(window.MYTHURGIA_DOCS) ? window.MYTHURGIA_DOCS : [];
   const treeEl = root.querySelector("[data-docs-tree]");
   const articleEl = root.querySelector("[data-docs-article]");
   const pagerEl = root.querySelector("[data-docs-pager]");
